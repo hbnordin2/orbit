@@ -1,0 +1,159 @@
+{
+  "app": {
+    "name": "Orbit",
+    "tagline": "Customer Intelligence Platform"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "customers": "Customers",
+    "conversations": "Conversations",
+    "feedback": "Feedback",
+    "features": "Features",
+    "notes": "Notes",
+    "media": "Media",
+    "insights": "AI Insights",
+    "reports": "Reports",
+    "settings": "Settings",
+    "overview": "Overview",
+    "research": "Research",
+    "workspace": "Workspace"
+  },
+  "dashboard": {
+    "commandCenter": "Command Center",
+    "totalCustomers": "Total Customers",
+    "activeConversations": "Active Conversations",
+    "npsScore": "NPS Score",
+    "openFeatureRequests": "Open Requests",
+    "avgHealthScore": "Avg Health",
+    "activeDeals": "Active Deals",
+    "liveActivity": "Live Activity",
+    "customerVoices": "Customer Voices",
+    "vsLastMonth": "vs last month"
+  },
+  "customers": {
+    "directory": "Customer Directory",
+    "search": "Search companies...",
+    "industry": "Industry",
+    "planTier": "Plan",
+    "healthScore": "Health Score",
+    "status": "Status",
+    "country": "Country",
+    "gridView": "Grid",
+    "listView": "List",
+    "noResults": "No customers found",
+    "noResultsDescription": "Try adjusting your filters or search query.",
+    "addCustomer": "Add Customer"
+  },
+  "conversations": {
+    "title": "Conversations",
+    "search": "Search transcripts...",
+    "source": "Source",
+    "sentiment": "Sentiment",
+    "dateRange": "Date Range",
+    "quotes": "quotes",
+    "summary": "AI Summary",
+    "transcript": "Transcript",
+    "keyQuotes": "Key Quotes",
+    "actionItems": "Action Items",
+    "participants": "Participants"
+  },
+  "feedback": {
+    "board": "Feedback Board",
+    "new": "New",
+    "underReview": "Under Review",
+    "planned": "Planned",
+    "inProgress": "In Progress",
+    "shipped": "Shipped",
+    "addFeedback": "Add feedback...",
+    "priority": "Priority",
+    "category": "Category"
+  },
+  "features": {
+    "radar": "Feature Radar",
+    "priorityMatrix": "Priority Matrix",
+    "impact": "Impact",
+    "effort": "Effort",
+    "mentions": "Mentions",
+    "targetQuarter": "Target Quarter",
+    "statusBreakdown": "Status Breakdown",
+    "requestTrend": "Request Trend"
+  },
+  "notes": {
+    "title": "Notes",
+    "newNote": "New Note",
+    "search": "Search notes...",
+    "untitled": "Untitled Note",
+    "placeholder": "Start writing...",
+    "fullscreen": "Full Screen",
+    "pinned": "Pinned",
+    "tags": "Tags",
+    "savedAgo": "Saved {time}"
+  },
+  "media": {
+    "library": "Media Library",
+    "upload": "Drop files here or click to upload",
+    "uploadHint": "Images, videos, and documents up to 50MB",
+    "all": "All",
+    "images": "Images",
+    "videos": "Videos",
+    "documents": "Documents"
+  },
+  "insights": {
+    "title": "AI Insights",
+    "savedQueries": "Saved Queries",
+    "newQuery": "New Query",
+    "placeholder": "Ask anything about your customers...",
+    "examples": {
+      "mcp": "What are customers saying about MCP?",
+      "churn": "Which customers are most at risk of churning?",
+      "enterprise": "Summarize feedback from enterprise customers",
+      "topFeatures": "What are the top 5 requested features?"
+    }
+  },
+  "reports": {
+    "title": "Reports",
+    "healthTrends": "Customer Health Trends",
+    "npsOverTime": "NPS Over Time",
+    "featureVolume": "Feature Request Volume",
+    "conversationHeatmap": "Conversation Heatmap",
+    "customerGrowth": "Customer Growth",
+    "regionalDistribution": "Regional Distribution",
+    "export": "Export"
+  },
+  "settings": {
+    "title": "Settings",
+    "general": "General",
+    "team": "Team",
+    "integrations": "Integrations",
+    "apiKeys": "API Keys",
+    "notifications": "Notifications",
+    "security": "Security",
+    "save": "Save Changes",
+    "workspaceName": "Workspace Name",
+    "timezone": "Timezone",
+    "dateFormat": "Date Format",
+    "inviteMember": "Invite Member",
+    "generateKey": "Generate Key",
+    "auditLog": "Audit Log"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "create": "Create",
+    "search": "Search",
+    "filter": "Filter",
+    "sort": "Sort",
+    "export": "Export",
+    "loading": "Loading...",
+    "noData": "No data available",
+    "noResults": "No results found",
+    "error": "An error occurred",
+    "confirm": "Confirm",
+    "retry": "Retry",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous"
+  }
+}

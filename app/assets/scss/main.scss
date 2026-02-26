@@ -1,0 +1,322 @@
+// =============================================================================
+// Orbit — Global Styles (Kibana-inspired, clean & dense)
+// =============================================================================
+@use 'variables' as *;
+
+// ---------------------------------------------------------------------------
+// CSS Reset / Normalize
+// ---------------------------------------------------------------------------
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-size: 14px;
+}
+
+body {
+  font-family: $font-family-sans;
+  font-size: $font-size-base;
+  line-height: $line-height-normal;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+// ---------------------------------------------------------------------------
+// Typography (compact — page titles should be h5/h6 size)
+// ---------------------------------------------------------------------------
+h1, h2, h3, h4, h5, h6 {
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-tight;
+  letter-spacing: -0.01em;
+}
+
+h1 { font-size: $font-size-3xl; }   // 24px — largest heading
+h2 { font-size: $font-size-2xl; }   // 20px
+h3 { font-size: $font-size-xl; }    // 18px
+h4 { font-size: $font-size-lg; }    // 16px — page title default
+h5 { font-size: $font-size-base; }  // 14px
+h6 { font-size: $font-size-sm; }    // 13px
+
+p {
+  line-height: $line-height-relaxed;
+  font-size: $font-size-base;
+}
+
+small {
+  font-size: $font-size-xs;
+}
+
+code,
+pre {
+  font-family: $font-family-mono;
+  font-size: $font-size-sm;
+}
+
+// ---------------------------------------------------------------------------
+// Scrollbar styling (thin, subtle)
+// ---------------------------------------------------------------------------
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: $radius-full;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+}
+
+.v-theme--light {
+  ::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.15);
+
+    &:hover {
+      background: rgba(0, 0, 0, 0.25);
+    }
+  }
+}
+
+// Firefox scrollbar
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+}
+
+.v-theme--light * {
+  scrollbar-color: rgba(0, 0, 0, 0.15) transparent;
+}
+
+// ---------------------------------------------------------------------------
+// Animation keyframes (subtle, fast)
+// ---------------------------------------------------------------------------
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+// ---------------------------------------------------------------------------
+// Utility classes — animations
+// ---------------------------------------------------------------------------
+.animate-fade-in {
+  animation: fade-in 200ms ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slide-up 200ms ease-out forwards;
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+// ---------------------------------------------------------------------------
+// Custom classes (Kibana-style — solid, flat, no effects)
+// ---------------------------------------------------------------------------
+
+// gradient-text — no-op, renders as normal primary-colored text
+.gradient-text {
+  color: $color-primary;
+}
+
+// glass-card — replaced with solid flat card style
+.glass-card {
+  background: $color-surface-dark;
+  border: 1px solid $color-border-dark;
+  border-radius: $radius-md;
+  transition: border-color $transition-base;
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+}
+
+.v-theme--light .glass-card {
+  background: $color-surface-light;
+  border: 1px solid $color-border-light;
+
+  &:hover {
+    border-color: rgba(0, 0, 0, 0.14);
+  }
+}
+
+// glow-border — no-op, renders as a normal bordered element
+.glow-border {
+  border: 1px solid $color-border-dark;
+  border-radius: $radius-md;
+}
+
+.v-theme--light .glow-border {
+  border-color: $color-border-light;
+}
+
+// ---------------------------------------------------------------------------
+// Utility classes — layout
+// ---------------------------------------------------------------------------
+.page-container {
+  max-width: $content-max-width;
+  margin: 0 auto;
+  padding: $space-4;
+
+  @media (min-width: $bp-lg) {
+    padding: $space-5;
+  }
+}
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// ---------------------------------------------------------------------------
+// Vuetify overrides (dense, flat, Kibana-like)
+// ---------------------------------------------------------------------------
+.v-application {
+  font-family: $font-family-sans !important;
+  font-size: $font-size-base !important;
+}
+
+.v-card {
+  border: 1px solid $color-border-dark;
+  transition: border-color $transition-base;
+}
+
+.v-theme--light .v-card {
+  border-color: $color-border-light;
+}
+
+.v-btn {
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: $font-weight-medium;
+  font-size: $font-size-sm;
+}
+
+.v-text-field .v-field {
+  border-radius: $radius-md;
+}
+
+.v-navigation-drawer {
+  border-right: 1px solid $color-border-dark !important;
+}
+
+.v-theme--light .v-navigation-drawer {
+  border-right-color: $color-border-light !important;
+}
+
+.v-app-bar {
+  border-bottom: 1px solid $color-border-dark !important;
+}
+
+.v-theme--light .v-app-bar {
+  border-bottom-color: $color-border-light !important;
+}
+
+// Dense table styling
+.v-data-table {
+  font-size: $font-size-sm;
+}
+
+// Chip sizing
+.v-chip {
+  font-size: $font-size-xs;
+}
+
+// Fix outlined text-field label spacing for comfortable density
+.v-field--variant-outlined .v-field__outline .v-label {
+  padding: 0 4px;
+}
+
+// Tab sizing
+.v-tab {
+  font-size: $font-size-sm;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+// ---------------------------------------------------------------------------
+// Selection
+// ---------------------------------------------------------------------------
+::selection {
+  background: rgba($color-primary, 0.25);
+  color: inherit;
+}

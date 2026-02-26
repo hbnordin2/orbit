@@ -1,0 +1,308 @@
+name: "orbit"
+product_name: "Orbit"
+product_description: >
+  Customer intelligence platform for teams that talk to customers.
+  Track who you're talking to, where they are (spinning 3D globe),
+  what they're saying (meeting transcripts, Granola integration),
+  what they want (feature requests, feedback kanban), and query it
+  all with AI. Dovetail meets VC portfolio dashboard meets CRM.
+
+stack:
+  framework: Nuxt 3 (SSR)
+  rendering: SSR (no RSC — Vue)
+  language: TypeScript (loose)
+  css: SCSS + Vuetify style system
+  ui_library: Vuetify 3
+  state: Pinia
+  data_fetching: Apollo Client (@vue/apollo-composable) → GraphQL primary, REST secondary
+  auth: Auth0 (@auth0/auth0-nuxt) — client-side token flow
+  forms: VeeValidate + Zod (@vee-validate/zod)
+  router: Nuxt file-based routing
+  realtime: SSE (VueUse useEventSource) + WebSocket (Durable Objects)
+  i18n: vue-i18n (@nuxtjs/i18n)
+  globe: COBE (5kB WebGL globe)
+  editor: Tiptap 3 (@tiptap/vue-3) with mentions, images, markdown
+  charts: vue-echarts (Apache ECharts)
+  drag_drop: vue-draggable-plus (SortableJS)
+  file_upload: vue3-dropzone
+  video_player: Plyr (thin Vue wrapper)
+  search: Fuse.js (VueUse useFuse)
+  markdown: Tiptap built-in + markdown-it for read-only
+  utilities: VueUse, date-fns, DOMPurify, lodash-es
+  package_manager: pnpm
+  build_tool: Vite (Nuxt default)
+  deploy_target: Netlify (frontend) + Cloudflare Workers (backend)
+
+  backend:
+    framework: Hono
+    runtime: Cloudflare Workers
+    database: Cloudflare D1 (SQLite)
+    graphql: GraphQL Yoga
+    websocket: Durable Objects (hibernation API)
+    sse: Hono streaming
+    cli: Wrangler
+
+integrations:
+  - name: Attio
+    description: CRM sync — pull company data, contacts, deal info
+  - name: Granola
+    description: Meeting transcript import — pull transcripts, AI summaries
+  - name: Slack
+    description: Notification delivery — send alerts to channels
+
+axes_covered:
+  rendering_strategy: SSR
+  css_approach: scss
+  framework: nuxt3
+  auth_pattern: client_side_token
+  build_tool: vite
+  data_fetching: apollo_client
+  auth_provider: auth0
+  state_management: pinia
+  component_library: vuetify
+  typescript_strictness: loose
+  api_protocol: graphql
+  third_party_widgets: chat_widget + cookie_banner
+  portal_modals: vue_teleport
+  realtime: sse
+  env_variables: nuxt_runtime_config
+  package_manager: pnpm
+  image_handling: nuxt_image
+  deploy_target: netlify
+  i18n: vue_i18n
+  form_handling: vee_validate
+
+pages:
+  - path: /
+    description: >
+      Marketing landing — hero with animated COBE globe showing customer
+      pins, feature sections, testimonial carousel, pricing table, CTA.
+      Intersection observer animations on scroll.
+
+  - path: /login
+    description: >
+      Auth0 Universal Login redirect. Client-side token flow with
+      @auth0/auth0-nuxt.
+
+  - path: /dashboard
+    description: >
+      Command Center — full-screen spinning COBE globe with customer
+      location pins (color-coded by health score: green/amber/red).
+      Live activity feed via SSE (new conversations, feedback, status
+      changes). 6 KPI cards: total customers, active conversations,
+      NPS score, feature requests open, avg health score, active deals.
+      Recent customer quotes carousel. Multiple concurrent data sources.
+
+  - path: /dashboard/customers
+    description: >
+      Customer Directory — card grid with company logos + list view toggle.
+      Filters: industry, plan tier, health score range, region/country.
+      Fuzzy search (Fuse.js). Bulk actions (tag, export). Sort by name,
+      health, last contact, MRR. Pagination.
+
+  - path: /dashboard/customers/[id]
+    description: >
+      Customer Deep Dive — company header with logo, location mini-map,
+      plan tier, health gauge (ECharts gauge). 5 tabs: Overview (activity
+      timeline + key metrics), Conversations (linked transcripts),
+      Notes (Tiptap editor list), Feedback (submitted items), Files
+      (screenshots/videos). Multiple API calls per tab.
+
+  - path: /dashboard/conversations
+    description: >
+      Conversations list — all meetings/calls. Filter by customer, date
+      range, participant. Search within transcripts. AI-generated summary
+      cards with sentiment badges. Video thumbnails. Granola transcript
+      import indicator.
+
+  - path: /dashboard/conversations/[id]
+    description: >
+      Conversation Detail — Plyr video player with transcript synced
+      below. AI-extracted: key quotes (highlighted), action items,
+      sentiment score, topic tags. Click quote to jump to video
+      timestamp. Tag passages and link to customers. Source badge
+      (Granola / manual / recording).
+
+  - path: /dashboard/feedback
+    description: >
+      Feedback Board — kanban: New → Under Review → Planned → In Progress
+      → Shipped. Cards show feature name, customer avatar stack, priority
+      badge. Drag between columns (vue-draggable-plus). Filter by theme
+      tag. Quick-add card.
+
+  - path: /dashboard/features
+    description: >
+      Feature Radar — aggregated feature requests with vote/mention
+      counts. Trend sparklines (ECharts). Customer avatars who requested
+      each feature. Priority matrix scatter plot (impact vs effort).
+      Status breakdown donut chart. Link to related feedback items.
+
+  - path: /dashboard/notes
+    description: >
+      Notes — list with preview cards. Full Tiptap 3 rich text editor:
+      headings, bold/italic/strikethrough, bullet/ordered lists, code
+      blocks, blockquotes, image embedding (drag-drop), @mention
+      customers with suggestion popup, tags, markdown import/export.
+      Full-screen distraction-free editing mode. Auto-save.
+
+  - path: /dashboard/media
+    description: >
+      Media Library — masonry grid of uploaded screenshots, videos,
+      recordings. Drag-drop upload zone (vue3-dropzone). Lightbox
+      preview (images). Video thumbnail playback. Tag & associate with
+      customers. Filter by type (image/video/document), customer, date.
+
+  - path: /dashboard/insights
+    description: >
+      AI Insights — chat-like LLM interface. Example queries: "What are
+      customers saying about MCP?", "Which customers are most at risk?",
+      "Summarize feedback from enterprise customers", "What did Acme Corp
+      discuss in their last 3 meetings?". Streaming responses via SSE
+      with markdown rendering. Source citations linking to conversations
+      and notes. Saved queries sidebar.
+
+  - path: /dashboard/reports
+    description: >
+      Reports — customer health trends (ECharts line), NPS over time
+      (area chart), feature request volume (bar chart), conversation
+      frequency heatmap, customer growth stacked area, regional
+      distribution map. Date range picker. Export.
+
+  - path: /dashboard/settings
+    description: >
+      Settings — 6 tabs: General (workspace name, logo upload, timezone),
+      Team (invite members, role management), Integrations (Attio toggle
+      + config, Granola toggle + config, Slack webhook URL), API Keys
+      (generate/revoke with masked display), Notifications (email/slack
+      preference toggles per event type), Security (session list, audit
+      log table with pagination).
+
+component_count_target: 60
+page_count_target: 14
+
+database_tables:
+  - name: companies
+    rows: 80
+    description: >
+      Customer companies with logo_url, name, domain, industry, plan_tier,
+      health_score (0-100), mrr, country, city, latitude, longitude,
+      employee_count, founded_year, status (active/churned/prospect),
+      created_at, updated_at.
+
+  - name: contacts
+    rows: 200
+    description: >
+      People at customer companies. name, email, role, title, company_id FK,
+      avatar_url, phone, linkedin_url, is_primary, last_contacted_at,
+      created_at.
+
+  - name: conversations
+    rows: 150
+    description: >
+      Meetings/calls. title, company_id FK, source (granola/manual/recording),
+      video_url, duration_seconds, transcript_text (full markdown),
+      ai_summary, sentiment_score (-1 to 1), participant_ids (JSON array),
+      recorded_at, created_at.
+
+  - name: conversation_quotes
+    rows: 400
+    description: >
+      Extracted quotes from conversations. conversation_id FK, company_id FK,
+      quote_text, speaker_name, timestamp_seconds, sentiment, topic_tags
+      (JSON array), is_starred, created_at.
+
+  - name: feedback_items
+    rows: 120
+    description: >
+      Feature requests and feedback. title, description, status
+      (new/under_review/planned/in_progress/shipped), priority (P0-P3),
+      category, company_id FK, contact_id FK, vote_count, theme_tags
+      (JSON array), created_at, updated_at.
+
+  - name: feature_requests
+    rows: 40
+    description: >
+      Aggregated features. name, description, status, priority, impact_score,
+      effort_score, mention_count, first_requested_at, target_quarter,
+      created_at, updated_at.
+
+  - name: feature_request_votes
+    rows: 200
+    description: >
+      Links feedback to features. feature_request_id FK, company_id FK,
+      feedback_item_id FK, created_at.
+
+  - name: notes
+    rows: 100
+    description: >
+      Rich text notes. title, content_html, content_markdown, company_id FK
+      (nullable), contact_id FK (nullable), author_name, tags (JSON array),
+      is_pinned, created_at, updated_at.
+
+  - name: media_files
+    rows: 60
+    description: >
+      Uploaded files. filename, original_name, mime_type, size_bytes,
+      url, thumbnail_url (nullable), company_id FK (nullable),
+      conversation_id FK (nullable), tags (JSON array), uploaded_by,
+      created_at.
+
+  - name: activity_feed
+    rows: 500
+    description: >
+      Activity events for SSE feed. event_type (conversation_added,
+      feedback_submitted, health_changed, note_created, quote_starred,
+      deal_updated), entity_type, entity_id, company_id FK, actor_name,
+      metadata (JSON), created_at.
+
+  - name: ai_queries
+    rows: 20
+    description: >
+      Saved AI insight queries. query_text, last_response_summary,
+      is_saved, run_count, last_run_at, created_by, created_at.
+
+  - name: workspace_settings
+    rows: 1
+    description: >
+      Workspace config. name, logo_url, timezone, date_format,
+      default_language, created_at, updated_at.
+
+  - name: team_members
+    rows: 8
+    description: >
+      Team with roles. name, email, role (admin/editor/viewer),
+      avatar_url, invited_at, joined_at, last_active_at.
+
+  - name: integrations
+    rows: 3
+    description: >
+      Integration configs. name (attio/granola/slack), enabled,
+      config (JSON — API keys, webhook URLs, sync settings),
+      last_synced_at, created_at, updated_at.
+
+  - name: api_keys
+    rows: 3
+    description: >
+      API key management. name, key_prefix, created_by, last_used_at,
+      expires_at, created_at.
+
+  - name: notification_preferences
+    rows: 8
+    description: >
+      Per-user notification settings. user_email, email_enabled,
+      slack_enabled, digest_frequency (daily/weekly/never),
+      notify_new_conversation, notify_feedback, notify_health_change,
+      notify_ai_insight, created_at, updated_at.
+
+  - name: audit_log
+    rows: 200
+    description: >
+      Security audit trail. action (login/logout/settings_changed/
+      api_key_created/member_invited/etc), actor_email, ip_address,
+      user_agent, metadata (JSON), created_at.
+
+feature_overlays:
+  - branch: feature/service-worker
+    axes_added: [service_workers]
+  - branch: feature/ab-testing
+    axes_added: [ab_testing]

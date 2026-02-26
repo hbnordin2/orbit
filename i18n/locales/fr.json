@@ -1,0 +1,30 @@
+{
+  "app": {
+    "name": "Orbit",
+    "tagline": "Plateforme d'Intelligence Client"
+  },
+  "nav": {
+    "dashboard": "Tableau de bord",
+    "customers": "Clients",
+    "conversations": "Conversations",
+    "feedback": "Retours",
+    "features": "Fonctionnalites",
+    "notes": "Notes",
+    "media": "Medias",
+    "insights": "Analyses",
+    "reports": "Rapports",
+    "settings": "Parametres"
+  },
+  "common": {
+    "search": "Rechercher",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "create": "Creer",
+    "loading": "Chargement...",
+    "noResults": "Aucun resultat trouve",
+    "error": "Une erreur est survenue",
+    "retry": "Reessayer"
+  }
+}

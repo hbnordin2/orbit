@@ -1,0 +1,21 @@
+name = "orbit-api"
+main = "src/index.ts"
+compatibility_date = "2024-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "orbit-db"
+database_id = "orbit-db-local-dev"
+
+[durable_objects]
+bindings = [{ name = "WEBSOCKET", class_name = "WebSocketDO" }]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["WebSocketDO"]
+
+[dev]
+port = 4020
+
+[vars]
+ENVIRONMENT = "development"

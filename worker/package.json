@@ -1,0 +1,21 @@
+{
+  "name": "orbit-api",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "seed": "wrangler d1 execute orbit-db --local --file=seed.sql",
+    "generate-seed": "node generate-seed.js > seed.sql"
+  },
+  "dependencies": {
+    "hono": "^4.6.0",
+    "graphql": "^16.9.0",
+    "graphql-yoga": "^5.10.6"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241205.0",
+    "wrangler": "^3.99.0",
+    "typescript": "^5.7.0"
+  }
+}
