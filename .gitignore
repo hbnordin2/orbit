@@ -21,6 +21,9 @@ logs
 # Screenshots (dev testing)
 .screenshots
 
+# Wrangler build artifacts
+worker/.wrangler
+
 # Local env files
 .env
 .env.*
